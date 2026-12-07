@@ -1,0 +1,13 @@
+# Curriculum map
+- SOC foundations and analyst workflow
+- TCP/IP, DNS, DHCP, ARP, routing, VLANs, segmentation and packet analysis
+- Windows Security logs, Sysmon, Linux authentication and systemd journal
+- SIEM architecture, parsing, normalisation, correlation, alert tuning and Wazuh
+- Endpoint telemetry, EDR, Linux permissions, SSH, sudo, persistence and FIM
+- Phishing, brute force, password spraying, credential stuffing, ransomware, C2 and lateral movement
+- MITRE ATT&CK, IOCs, IOAs, baselines, Sigma, YARA and detection validation
+- Incident response, containment, eradication, recovery, evidence and chain of custody
+- CVE/CVSS, patch prioritisation, MFA, Kerberos, LDAP and PAM
+- Cloud audit logs, IAM, storage exposure, security groups and Kubernetes audit
+- Web application security: SQLi, XSS, IDOR, SSRF, CSRF and OAuth
+- Practical commands for Linux, Windows, networking, Wazuh, Suricata and evidence handling

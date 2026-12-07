@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SOC Analyst Academy — 1,000 Questions & Command Handbook</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#2a3a52;--text:#edf3fb;--muted:#a9b8cc;--accent:#63b3ed;--good:#35c78a;--bad:#ff7777;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2c 55%,#0b1220);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px max(20px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#101827}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 8px}header p{color:var(--muted);max-width:850px;margin:0}
+main{max-width:1200px;margin:auto;padding:22px 18px 60px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.tab.active,.primary{background:#17466b;border-color:#2e83bd}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}.sidebar,.card{background:rgba(17,28,46,.96);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sidebar h3{margin:0 0 12px}.sidebar button{width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:var(--muted)}
+.sidebar button.active{background:#1b3856;color:white;border-color:#315779}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:12px}.stat strong{display:block;font-size:1.4rem}.muted{color:var(--muted)}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.progress{height:7px;background:#26364d;border-radius:20px;overflow:hidden;margin:12px 0 18px}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.qtitle{font-size:1.2rem;font-weight:700;margin:16px 0}.options{display:grid;gap:10px}.option{text-align:left;width:100%;padding:14px;border-radius:12px;background:#152238;border:1px solid #2b3c55;display:flex;gap:12px;align-items:flex-start}
+.option .letter{font-weight:800;color:var(--accent);min-width:24px}.option.correct{border-color:var(--good);background:#12372f}.option.wrong{border-color:var(--bad);background:#3b2029}
+.feedback{margin-top:15px;padding:15px;border-radius:12px;border:1px solid var(--line);background:#152238}.feedback.good{border-color:#247d5b}.feedback.bad{border-color:#a54b58}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{font-size:.8rem;padding:4px 9px;border-radius:30px;background:#26364d;color:#c9d9ec}
+select,input{background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hidden{display:none!important}.command-list{display:grid;gap:10px}.command{border:1px solid var(--line);border-radius:12px;padding:13px;background:#121f32}.command code{display:block;color:#9bd3ff;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;font-size:.95rem}.command .desc{color:var(--muted);font-size:.92rem}
+.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#282719;color:#eee0b6;border-radius:5px;margin:14px 0}
+.small{font-size:.88rem}.footer{color:var(--muted);font-size:.85rem;margin-top:22px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{order:2}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><h1>SOC Analyst Academy</h1><p>1,000 multiple-choice practice questions, answer explanations, investigation scenarios and a practical command handbook. Built as a static site: no account, server or external service required.</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="quiz">Question bank</button>
+<button class="tab" data-tab="commands">Command handbook</button>
+<button class="tab" data-tab="progress">My progress</button>
+</div>
+<section id="quiz">
+<div class="stats">
+<div class="stat"><span class="muted small">Question bank</span><strong id="total">1,000</strong></div>
+<div class="stat"><span class="muted small">Answered this session</span><strong id="answered">0</strong></div>
+<div class="stat"><span class="muted small">Correct this session</span><strong id="correctCount">0</strong></div>
+</div>
+<div class="layout">
+<aside class="sidebar"><h3>Study settings</h3>
+<label class="small muted" for="domain">Topic</label><select id="domain" style="width:100%;margin:5px 0 12px"><option value="all">All topics</option></select>
+<label class="small muted" for="difficulty">Difficulty</label><select id="difficulty" style="width:100%;margin:5px 0 12px"><option value="all">All levels</option><option>Foundation</option><option>Intermediate</option><option>Applied</option><option>Analyst judgement</option></select>
+<label class="small muted" for="mode">Question order</label><select id="mode" style="width:100%;margin:5px 0 12px"><option value="sequential">In order</option><option value="shuffle">Shuffle</option><option value="wrong">Review incorrect</option></select>
+<button class="primary" id="startBtn">Start / apply filters</button>
+<button id="resetSession">Reset session</button>
+<div class="notice small">Choose an answer to see the correct answer and explanation. If correct, use “Show explanation” when you want the reasoning.</div>
+</aside>
+<div class="card">
+<div class="topline"><span id="qNumber">Question 1 of 1,000</span><span id="qMeta">SOC foundations · Foundation</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="qtitle" id="question">Loading question bank…</div>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button id="explainBtn" class="hidden">Show explanation</button>
+<button id="prevBtn">Previous</button><button id="nextBtn" class="primary">Next question</button>
+<button id="skipBtn">Skip</button>
+</div>
+<div class="footer">Educational practice only. Validate commands and procedures against your organisation's policies, operating system version and authorisation boundaries.</div>
+</div></div></section>
+<section id="commands" class="hidden">
+<div class="card"><h2>Command handbook</h2><p class="muted">A practical reference for Linux, networking, Windows, Wazuh, Suricata and evidence handling. Commands are examples; adapt paths, interfaces and permissions to your environment.</p>
+<div class="notice">Only run scanning, collection, containment or administrative commands on systems you own or are explicitly authorised to assess. Some commands can change production systems or expose sensitive information.</div>
+<div class="filters"><input id="commandSearch" placeholder="Search commands or descriptions…" style="flex:1;min-width:220px"><select id="commandCategory"><option value="all">All categories</option></select></div>
+<div id="commandList" class="command-list"></div></div>
+</section>
+<section id="progress" class="hidden">
+<div class="card"><h2>My progress</h2><p class="muted">Progress is stored locally in this browser on this device. It does not automatically sync between devices.</p>
+<div class="stats"><div class="stat"><span class="muted small">Attempted</span><strong id="pAttempted">0</strong></div><div class="stat"><span class="muted small">Correct</span><strong id="pCorrect">0</strong></div><div class="stat"><span class="muted small">Accuracy</span><strong id="pAccuracy">0%</strong></div></div>
+<h3>Topic performance</h3><div id="topicProgress" class="command-list"></div>
+<div class="actions"><button id="exportProgress">Export progress JSON</button><button id="clearProgress">Clear saved progress</button></div>
+</div></section>
+</main>
+<script src="questions.js"></script><script src="commands.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let pool=[],index=0,sessionAnswered=0,sessionCorrect=0,selected=null,showExplain=false,wrongIds=[];
+let stats=JSON.parse(localStorage.getItem('socAcademyStats')||'{}');
+wrongIds=Object.entries(stats).filter(([id,v])=>!v.correct).map(([id])=>id);
+const domains=[...new Set(SOC_QUESTIONS.map(q=>q.domain))].sort();
+domains.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d;$('domain').append(o)});
+[...new Set(SOC_COMMANDS.map(c=>c.category))].sort().forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d;$('commandCategory').append(o)});
+function save(){localStorage.setItem('socAcademyStats',JSON.stringify(stats))}
+function makePool(){
+ let d=$('domain').value, diff=$('difficulty').value, m=$('mode').value;
+ pool=SOC_QUESTIONS.filter(q=>(d==='all'||q.domain===d)&&(diff==='all'||q.difficulty===diff));
+ if(m==='wrong') pool=pool.filter(q=>wrongIds.includes(q.id));
+ if(m==='shuffle') pool.sort(()=>Math.random()-.5);
+ index=0;selected=null;showExplain=false;render();
+}
+function render(){
+ if(!pool.length){$('question').textContent='No questions match this filter yet. Try another topic or difficulty.';$('options').innerHTML='';$('feedback').classList.add('hidden');return}
+ let q=pool[index];$('qNumber').textContent=`Question ${index+1} of ${pool.length}`;$('qMeta').textContent=`${q.domain} · ${q.topic} · ${q.difficulty}`;
+ $('question').textContent=q.question;$('progressBar').style.width=((index+1)/pool.length*100)+'%';
+ $('options').innerHTML='';q.options.forEach((op,i)=>{let b=document.createElement('button');b.className='option';if(selected!==null){if(i===q.answer)b.classList.add('correct');else if(i===selected)b.classList.add('wrong');b.disabled=true}
+ let letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i)+'.';let t=document.createElement('span');t.textContent=op;b.append(letter,t);b.onclick=()=>choose(i);$('options').append(b)});
+ $('feedback').classList.add('hidden');$('explainBtn').classList.add('hidden');
+ if(selected!==null){showFeedback(q);if(selected===q.answer){$('explainBtn').classList.remove('hidden');$('explainBtn').textContent=showExplain?'Hide explanation':'Show explanation'}}
+ $('prevBtn').disabled=index===0;$('nextBtn').textContent=index===pool.length-1?'Finish set':'Next question';
+ $('answered').textContent=sessionAnswered;$('correctCount').textContent=sessionCorrect;
+}
+function choose(i){if(selected!==null)return;selected=i;let q=pool[index];sessionAnswered++;let ok=i===q.answer;if(ok)sessionCorrect++;else if(!wrongIds.includes(q.id))wrongIds.push(q.id);
+ stats[q.id]={selected:i,correct:ok,topic:q.domain,at:new Date().toISOString()};save();render();updateProgress();
+}
+function showFeedback(q){let f=$('feedback');f.classList.remove('hidden');f.classList.toggle('good',selected===q.answer);f.classList.toggle('bad',selected!==q.answer);
+ if(selected!==q.answer){f.innerHTML='<strong>Not quite.</strong><p><b>Correct answer:</b> '+esc(q.options[q.answer])+'</p><p><b>Why your choice is incorrect:</b> '+esc(q.why_wrong.find((_,i)=>i===(selected<q.answer?selected:selected-1))||'This option does not match the evidence or concept.')+'</p><p><b>Explanation:</b> '+esc(q.explanation)+'</p>'}
+ else if(showExplain){f.innerHTML='<strong>Correct.</strong><p>'+esc(q.explanation)+'</p>'}
+ else{f.innerHTML='<strong>Correct.</strong><p>You selected the right answer. You can reveal the explanation if you want to review the reasoning.</p>'}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('explainBtn').onclick=()=>{showExplain=!showExplain;render()};
+$('nextBtn').onclick=()=>{if(index<pool.length-1){index++;selected=null;showExplain=false;render()}else{$('question').textContent='You have reached the end of this filtered set. Choose another topic or start again.';$('options').innerHTML='';$('feedback').classList.add('hidden')}};
+$('prevBtn').onclick=()=>{if(index>0){index--;selected=null;showExplain=false;render()}};
+$('skipBtn').onclick=()=>{if(index<pool.length-1){index++;selected=null;showExplain=false;render()}};
+$('startBtn').onclick=makePool;$('resetSession').onclick=()=>{sessionAnswered=0;sessionCorrect=0;makePool()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['quiz','commands','progress'].forEach(s=>$(s).classList.toggle('hidden',s!==b.dataset.tab));if(b.dataset.tab==='progress')updateProgress()});
+function renderCommands(){let q=$('commandSearch').value.toLowerCase(),cat=$('commandCategory').value;let items=SOC_COMMANDS.filter(c=>(cat==='all'||c.category===cat)&&(c.command+' '+c.description+' '+c.category).toLowerCase().includes(q));$('commandList').innerHTML='';items.forEach(c=>{let d=document.createElement('div');d.className='command';let h=document.createElement('b');h.textContent=c.category;let code=document.createElement('code');code.textContent=c.command;let p=document.createElement('div');p.className='desc';p.textContent=c.description;let btn=document.createElement('button');btn.textContent='Copy command';btn.onclick=()=>navigator.clipboard?.writeText(c.command);d.append(h,code,p,btn);$('commandList').append(d)})}
+$('commandSearch').oninput=renderCommands;$('commandCategory').onchange=renderCommands;
+function updateProgress(){let vals=Object.values(stats),attempt=vals.length,correct=vals.filter(v=>v.correct).length;$('pAttempted').textContent=attempt;$('pCorrect').textContent=correct;$('pAccuracy').textContent=attempt?Math.round(correct/attempt*100)+'%':'0%';
+ let by={};vals.forEach(v=>{by[v.topic]??={a:0,c:0};by[v.topic].a++;if(v.correct)by[v.topic].c++});$('topicProgress').innerHTML='';Object.entries(by).sort((a,b)=>(b[1].a-b[1].c)-(a[1].a-a[1].c)).forEach(([k,v])=>{let d=document.createElement('div');d.className='command';d.textContent=`${k}: ${v.c}/${v.a} correct (${Math.round(v.c/v.a*100)}%)`;$('topicProgress').append(d)})}
+$('exportProgress').onclick=()=>{let blob=new Blob([JSON.stringify(stats,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='soc-academy-progress.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearProgress').onclick=()=>{if(confirm('Clear all locally saved progress?')){stats={};wrongIds=[];save();updateProgress()}};
+$('total').textContent=SOC_QUESTIONS.length;makePool();renderCommands();updateProgress();
+</script></body></html>
