@@ -1,33 +1,31 @@
 # SOC Analyst Academy
 
-A static, GitHub Pages-compatible SOC learning and practice website.
+A responsive, static SOC learning and practice site designed for GitHub Pages.
 
-## What's included
-- 1,000 multiple-choice questions across SOC foundations, networking, logs, Windows, Linux, SIEM, Wazuh, Suricata, endpoint security, malware, MITRE ATT&CK, detection engineering, incident response, vulnerability management, identity, cloud and web security.
-- Wrong-answer feedback with the correct answer and explanation.
-- Correct-answer feedback with an optional explanation reveal.
-- Topic and difficulty filters, sequential or shuffled practice, and review of incorrect questions.
-- A searchable command handbook covering Linux, networking, Windows, Wazuh, Suricata and evidence handling.
-- Browser-local progress tracking and JSON export.
+## Contents
+
+- **10,000 multiple-choice questions** across SOC foundations, Linux, Windows, networking, logs, SIEM, Wazuh, Suricata, endpoint security, incident response, detection engineering, identity, cloud, web security and evidence handling.
+- **9,000 command-centred questions** built around the 125-command handbook. Commands appear directly in question stems and are assessed in investigation context.
+- Answer feedback, explanations, incorrect-answer review, topic and difficulty filters, sequential or shuffled practice.
+- Searchable command handbook with copyable commands.
+- Local progress tracking and JSON export.
+
+## Question-bank design note
+
+The original 1,000-question foundation is retained. The expanded bank adds 9,000 command-centred items (72 assessment framings for each of 125 handbook commands). These test command purpose and appropriate SOC use in varied contexts. They are structured practice variations, not 9,000 unrelated real-world incident narratives. Use the handbook and official tool documentation to verify version-specific syntax before running commands.
 
 ## Run locally
-Open `index.html` in a modern browser. No build step or server is required.
 
-## Publish with GitHub Pages
-1. Create a GitHub repository, for example `soc-analyst-academy`.
-2. Upload `index.html`, `questions.js`, `commands.js` and this README to the repository root.
-3. In GitHub, open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then save.
-6. Wait for GitHub Pages to publish the site. The URL will be shown in the Pages settings.
+Open `index.html` in a browser. No build step, package manager, backend, account or external API is required.
 
-For a custom domain, add it in the Pages settings and configure the DNS records requested by GitHub.
+## Deploy or update GitHub Pages
 
-## Progress and cross-device access
-Progress is stored in the browser's local storage on the device being used. It does not automatically sync between devices. Use **My progress → Export progress JSON** to back it up. Import/sync is not included in this static version because that would require a backend or a connected storage service.
+Commit and push the project files to the repository's `main` branch. GitHub Pages should be configured to deploy from `main` and `/ (root)`.
 
-## Important learning note
-The 1,000 items are generated from 100 core learning objectives, with multiple question framings for repeated retrieval practice. Treat them as practice prompts, not as a substitute for vendor documentation, formal training, current threat intelligence or your organisation's procedures. Validate version-specific commands and all operational actions before use.
+## Progress and privacy
 
-## Safety
-Only run commands and security tests against systems you own or are explicitly authorised to assess. Some commands are read-only; others can alter services, access controls, evidence or production availability.
+Progress is stored in the current browser's local storage. It does **not** automatically sync between devices or browsers. Use the Export progress button to save a JSON copy. No account or remote tracking is implemented.
+
+## Safety and accuracy
+
+Commands are educational examples. Review placeholders, privileges, operating-system version and change-control requirements before execution. Prefer read-only triage first, preserve evidence, and do not run destructive or containment actions without authorisation and impact assessment. A detection is not proof of compromise.

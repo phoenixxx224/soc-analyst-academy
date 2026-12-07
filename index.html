@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>SOC Analyst Academy — 1,000 Questions & Command Handbook</title>
+<title>SOC Analyst Academy — 10,000 Questions & Command Handbook</title>
 <style>
 :root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#2a3a52;--text:#edf3fb;--muted:#a9b8cc;--accent:#63b3ed;--good:#35c78a;--bad:#ff7777;--gold:#f4c66a}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2c 55%,#0b1220);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -30,7 +30,7 @@ select,input{background:#0d1727;color:var(--text);border:1px solid var(--line);b
 @media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{order:2}.stats{grid-template-columns:repeat(3,1fr)}}
 </style></head>
 <body>
-<header><h1>SOC Analyst Academy</h1><p>1,000 multiple-choice practice questions, answer explanations, investigation scenarios and a practical command handbook. Built as a static site: no account, server or external service required.</p></header>
+<header><h1>SOC Analyst Academy</h1><p>10,000 multiple-choice practice questions, including command-in-context exercises, answer explanations, investigation scenarios and a practical command handbook. Built as a static site: no account, server or external service required.</p></header>
 <main>
 <div class="tabs">
 <button class="tab active" data-tab="quiz">Question bank</button>
@@ -39,7 +39,7 @@ select,input{background:#0d1727;color:var(--text);border:1px solid var(--line);b
 </div>
 <section id="quiz">
 <div class="stats">
-<div class="stat"><span class="muted small">Question bank</span><strong id="total">1,000</strong></div>
+<div class="stat"><span class="muted small">Question bank</span><strong id="total">10,000</strong></div>
 <div class="stat"><span class="muted small">Answered this session</span><strong id="answered">0</strong></div>
 <div class="stat"><span class="muted small">Correct this session</span><strong id="correctCount">0</strong></div>
 </div>
@@ -50,10 +50,10 @@ select,input{background:#0d1727;color:var(--text);border:1px solid var(--line);b
 <label class="small muted" for="mode">Question order</label><select id="mode" style="width:100%;margin:5px 0 12px"><option value="sequential">In order</option><option value="shuffle">Shuffle</option><option value="wrong">Review incorrect</option></select>
 <button class="primary" id="startBtn">Start / apply filters</button>
 <button id="resetSession">Reset session</button>
-<div class="notice small">Choose an answer to see the correct answer and explanation. If correct, use “Show explanation” when you want the reasoning.</div>
+<div class="notice small">Questions include command syntax, investigation context and analyst judgement. Choose an answer to see the correct answer and explanation. If correct, use “Show explanation” when you want the reasoning.</div>
 </aside>
 <div class="card">
-<div class="topline"><span id="qNumber">Question 1 of 1,000</span><span id="qMeta">SOC foundations · Foundation</span></div>
+<div class="topline"><span id="qNumber">Question 1 of 10,000</span><span id="qMeta">SOC foundations · Foundation</span></div>
 <div class="progress"><span id="progressBar"></span></div>
 <div class="qtitle" id="question">Loading question bank…</div>
 <div class="options" id="options"></div>
